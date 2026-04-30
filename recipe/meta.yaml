@@ -1,0 +1,50 @@
+{% set name = "azure-mgmt-mysqlflexibleservers" %}
+{% set version = "1.1.0b2" %}
+
+package:
+  name: {{ name }}
+  version: {{ version }}
+
+source:
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name.replace('-', '_')}}-{{ version }}.tar.gz
+  sha256: c86a44167f5538fd6e4afa54095fe0616e7aff91ee96c095c7dc1cfe458ef91a
+
+build:
+  number: 0
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  skip: true  # [py<39]
+
+requirements:
+  host:
+    - setuptools >=77.0.3
+    - wheel
+    - python
+    - pip
+  run:
+    - python
+    - isodate >=0.6.1
+    - azure-mgmt-core >=1.6.0
+    - typing-extensions >=4.6.0
+
+test:
+  imports:
+    - azure.mgmt.mysqlflexibleservers
+    - azure.mgmt.mysqlflexibleservers.aio
+  commands:
+    - pip check
+  requires:
+    - pip
+
+about:
+  home: https://github.com/Azure/azure-sdk-for-python
+  summary: Microsoft Azure Mysqlflexibleservers Management Client Library for Python
+  license: MIT
+  license_file: LICENSE
+  license_family: MIT
+  description: Microsoft Azure Mysqlflexibleservers Management Client Library for Python
+  dev_url: https://github.com/Azure/azure-sdk-for-python
+  doc_url: https://github.com/Azure/azure-sdk-for-python
+
+extra:
+  recipe-maintainers:
+    - janjagusch
